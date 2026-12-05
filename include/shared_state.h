@@ -182,11 +182,14 @@ int shared_state_claim_elected_events(SharedParkState *shm,
                                       size_t max_out);
 
 /**
- * @brief Espera até ao instante `deadline` (`CLOCK_MONOTONIC`) ou até surgir um evento/shutdown.
+ * @brief Espera até ao instante `deadline` (`CLOCK_MONOTONIC`) ou até surgir um evento
+ *        reclamável por `my_pid` ou um pedido de encerramento.
  *
  * Permite ao posto ativo reagir em microssegundos a falhas de irmãos sem busy-wait
  * enquanto aguarda pelo próximo tick de envio de potência.
  */
-int shared_state_wait_until(SharedParkState *shm, const struct timespec *deadline);
+int shared_state_wait_until(SharedParkState *shm,
+                            pid_t my_pid,
+                            const struct timespec *deadline);
 
 #endif /* WATTSYNC_SHARED_STATE_H */

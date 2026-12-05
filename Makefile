@@ -8,7 +8,7 @@ CFLAGS   := -std=c11 -D_POSIX_C_SOURCE=200809L -Iinclude \
             -Wall -Wextra -Werror -Wpedantic -Wshadow -Wconversion \
             -Wstrict-prototypes -Wmissing-prototypes -MMD -MP
 LDFLAGS  := -pthread
-LDLIBS   := -lrt
+LDLIBS   := -lrt -lm
 
 # Modo release por omissão; usar `make DEBUG=1` para símbolos e sanitizers
 ifeq ($(DEBUG),1)
