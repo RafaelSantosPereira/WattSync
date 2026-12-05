@@ -42,6 +42,12 @@
 *.idb
 *.pdb
 
+# Project build outputs and binaries
+build/
+gestor_energia
+simulador_postos_carregamento
+test_unit
+
 # Kernel Module Compile Results
 *.mod*
 *.cmd
